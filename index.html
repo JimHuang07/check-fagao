@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查證發糕｜討論串</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#000;color:#fff;font:16px/1.55 system-ui,sans-serif}main{max-width:620px;margin:auto;min-height:100dvh;border-inline:1px solid #fff}header,article,nav,section{padding:16px}header,article,nav,section{border-bottom:1px solid #fff}header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}small,.muted{color:#fff}h1{font-size:1.45rem;margin:.5em 0 .2em}h2{font-size:1.1rem;margin:0}p{margin:.45em 0;overflow-wrap:anywhere}.avatar{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;margin-right:8px;border:1px solid #fff}.actions{margin-top:14px;color:#fff;word-spacing:10px}nav{display:flex;gap:8px;align-items:center}button,select,a{font:inherit}button,select{padding:7px 11px;border:1px solid #fff;border-radius:9px;background:#000;color:#fff;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}#check,form button{font-weight:700}#sources{background:#000}.card{margin-top:10px;padding:12px;border:1px solid #fff;border-radius:12px}a{color:#fff}.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}#replies article p{margin-left:42px;white-space:pre-wrap}form{position:sticky;bottom:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#000;border-top:1px solid #fff}.compose{display:flex;gap:8px;align-items:center}textarea{min-width:0;flex:1;resize:vertical;max-height:26dvh;padding:8px;border:1px solid #fff;border-radius:9px;background:#000;color:inherit;font:inherit}form button{flex:none}#status:empty{display:none}#status{display:block;margin:4px 0 0}
+textarea::placeholder{color:#fff;opacity:1}::selection{background:#fff;color:#000}
+</style>
+<main>
+<header><strong>討論串</strong><small>工作坊示範・貼文與留言為虛構</small></header>
+<article><span class="avatar" aria-hidden="true">岑</span><strong>山岑</strong> <small>@shan_cen · 2 小時前</small>
+<h1>柯文哲真的有貪污？</h1>
+<p>一邊說都判了，另一邊說還在上訴。還是其實是政治迫害，一個醫生怎麼可能貪那一點錢...</p>
+<div class="actions" aria-label="24 個讚，5 則回覆，3 次轉發">♡ 24　▤ <span id="count">5</span>　↻ 3</div></article>
+<nav aria-label="討論串工具"><select id="sort" aria-label="留言排序"><option value="top">Top</option><option value="latest">Recent</option></select><button id="check" aria-expanded="false" aria-controls="sources">查證發糕 ▾</button></nav>
+<section id="sources" hidden><h2>來源與脈絡</h2></section>
+<div id="replies" aria-label="留言"></div>
+<form><div class="compose"><textarea rows="2" aria-label="回覆草稿" placeholder="寫下你的回覆…" required></textarea><button>送出</button></div><small id="status" role="status"></small></form>
+</main>
+<script>
+const sources = [
+  ['新聞稿','臺北地檢署','偵查終結新聞稿','2024-12-26','北檢在京華城案以違背職務收受賄賂及主管監督事務圖利等罪嫌對柯文哲提起公訴。','https://www.tpc.moj.gov.tw/media/383833/1131226%E8%87%BA%E5%8C%97%E5%9C%B0%E6%AA%A2%E5%81%B5%E7%B5%90%E6%9F%AF%E5%A7%93%E8%A2%AB%E5%91%8A%E7%AD%89%E4%BA%BA%E6%B6%89%E7%8A%AF%E8%B2%AA%E6%B1%A1%E6%B2%BB%E7%BD%AA%E6%A2%9D%E4%BE%8B%E7%AD%89%E6%A1%88%E4%BB%B6%E6%96%B0%E8%81%9E%E7%A8%BF-%E5%AE%9A%E7%A8%BF%E7%89%88.pdf?mediaDL=true'],
+  ['刑事判決書','臺北地院','一審刑事判決書','2026-03-26','一審法院認定柯文哲犯違背職務收受賄賂罪，並在判決中說明證據取捨與理由。','https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TPDM%2C113%2C%E9%87%91%E8%A8%B4%2C51%2C20260326%2C16'],
+  ['分案公告','臺灣高等法院','京華城案本院抽籤結果','2026-05-25','公告記載檢察官與柯文哲等均提起上訴，高院案號為115年度上訴字第3346號。','https://www.judicial.gov.tw/tw/cp-1888-1551170-ee663-1.html']
+];
+const replies = [
+  {name:'阿禾',body:'一審都判了還在吵？這就定讞了吧。',likes:19,age:51},
+  {name:'島田',body:'你有點開判決書嗎？一審跟定讞差很多欸。',likes:28,age:37},
+  {name:'小綠',body:'我滑來滑去都是同一張截圖，怎麼感覺有人在帶風向？',likes:9,age:24},
+  {name:'青石',body:'那張圖到底截的是北檢新聞稿，還是法院判決？',likes:15,age:16},
+  {name:'阿澄',body:'有沒有人貼一下高院的公告？',likes:7,age:9}
+];
+const panel = document.querySelector('#sources');
+const check = document.querySelector('#check');
+const draft = document.querySelector('textarea');
+const status = document.querySelector('#status');
+const sort = document.querySelector('#sort');
+const list = document.querySelector('#replies');
+const actions = document.querySelector('.actions');
+function element(tag, value, className = '') {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = className;
+  return node;
+}
+check.addEventListener('click', () => {
+  panel.hidden = !panel.hidden;
+  check.setAttribute('aria-expanded', String(!panel.hidden));
+  check.textContent = panel.hidden ? '查證發糕 ▾' : '查證發糕 ▴';
+});
+for (const [type, agency, title, date, summary, url] of sources) {
+  const card = element('div', '', 'card');
+  const links = element('div', '', 'links');
+  const original = element('a', '開啟原文');
+  original.href = url;
+  original.target = '_blank';
+  original.rel = 'noopener';
+  const cite = element('button', '引用到回覆');
+  cite.addEventListener('click', () => {
+    if (draft.value.includes(url)) {
+      status.textContent = '這筆來源已在草稿中';
+    } else {
+      const citation = [summary, title + '（' + date + '）', url].join('\n');
+      draft.value += (draft.value ? '\n\n' : '') + citation;
+      status.textContent = '已加入引用';
+    }
+    draft.focus();
+    draft.setSelectionRange(draft.value.length, draft.value.length);
+  });
+  links.append(original, cite);
+  card.append(element('small', type + ' · ' + agency + ' · ' + date), element('h2', title), element('p', summary), links);
+  panel.append(card);
+}
+function renderReplies(pinned) {
+  const ordered = replies.filter(reply => reply !== pinned).sort((a,b) =>
+    sort.value === 'top' ? b.likes - a.likes || a.age - b.age : a.age - b.age);
+  if (pinned) ordered.unshift(pinned);
+  list.replaceChildren();
+  for (const reply of ordered) {
+    const row = element('article', '');
+    const avatar = element('span', reply.name.slice(0, 1), 'avatar');
+    avatar.setAttribute('aria-hidden', 'true');
+    row.append(avatar, element('strong', reply.name), element('small', reply.age > 0 ? ' · ' + reply.age + ' 分鐘前' : ' · 剛剛'), element('p', reply.body), element('small', '♡ ' + reply.likes));
+    list.append(row);
+  }
+  document.querySelector('#count').textContent = replies.length;
+  actions.setAttribute('aria-label', '24 個讚，' + replies.length + ' 則回覆，3 次轉發');
+}
+sort.addEventListener('change', () => renderReplies());
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const body = draft.value.trim();
+  if (!body) return;
+  const reply = {name:'你',body,likes:0,age:-replies.length};
+  replies.push(reply);
+  renderReplies(reply);
+  draft.value = '';
+  status.textContent = '已加入本頁示範';
+  list.firstElementChild.scrollIntoView({block:'nearest'});
+});
+renderReplies();
+</script>
+</html>
